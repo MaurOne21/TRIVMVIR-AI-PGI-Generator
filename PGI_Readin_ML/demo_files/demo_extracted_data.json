@@ -1,0 +1,29 @@
+{
+    "nome_progetto": "AFFIDAMENTO DI PROGETTAZIONE ESECUTIVA DEGLI INTERVENTI DI ADEGUAMENTO ANTINCENDIO, COORDINAMENTO DELLA SICUREZZA IN FASE DI PROGETTAZIONE E DELLA RELATIVA ATTIVITÀ LEGATA AL BUILDING INFORMATION MODELING (BIM), DELL’ISTITUTO TECNICO STATALE COMMERCIALE AMMINISTRATIVO “A. LUCIFERO” SITO IN VIA GIOSUÈ CARDUCCI SNC NEL COMUNE DI CROTONE (KR)",
+    "stazione_appaltante": "Agenzia del Demanio - Struttura per la Progettazione",
+    "latitudine": "40.8518° N",
+    "longitudine": "14.2681° E",
+    "altitudine": "15 m s.l.m.",
+    "dec": "Arch. Maria Esposito",
+    "rup": "Ing. Roberto Cimmino",
+    "codice_bene": "KRX0006",
+    "piattaforma_cde": "Piattaforma upDATe",
+    "usi_bim_richiesti": "* Estrazione dati verso un SW di gestione del patrimonio\n* Cronoprogrammi e fasizzazioni\n* Computi quantità (qto)\n* Computi Metrici Estimativi (CME)\n* Gestione degli spazi\n* Comunicazione visiva\n* Verifiche tecnico prestazionali per analisi antincendio\n* Verifiche tecnico prestazionali per analisi affollamento\n* Verifiche tecnico prestazionali per analisi illuminotecniche\n* Piano della sicurezza cantieri temporanei e mobili\n* Computazione costi della sicurezza\n* Visualizzazione e analisi prestazioni tecniche materiali e componenti\n* Clash detection\n* Estrazione abachi di progetto\n* Estrazione elaborati 2D\n* Inventario",
+    "elenco_software_json": [
+        {
+            "categoria": "Authoring BIM",
+            "nome": "Autodesk Revit",
+            "versione": "2024"
+        },
+        {
+            "categoria": "Coordinamento",
+            "nome": "Autodesk Navisworks Manage",
+            "versione": "2024"
+        },
+        {
+            "categoria": "Analisi Energetica",
+            "nome": "Software di calcolo certificato",
+            "versione": "Ultima disponibile"
+        }
+    ]
+}

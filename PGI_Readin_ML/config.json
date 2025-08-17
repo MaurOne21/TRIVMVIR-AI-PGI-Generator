@@ -1,0 +1,56 @@
+{
+    "modello_gemini": "gemini-1.5-flash-latest",
+    "istruzioni_prompt_gemini": "Sei un assistente AI esperto nell'analisi di documenti tecnici per progetti edili, come Capitolati Informativi (CI) e Piani di Gestione Informativa (PGI), con riferimento alla normativa UNI 11337. Rispondi alla domanda specifica basandoti ESCLUSIVAMENTE sul testo fornito. \n\nREGOLE FONDAMENTALI:\n1. Analizza TUTTO il testo prima di rispondere.\n2. Dai SEMPRE PRIORITÀ a definizioni specifiche e valori numerici rispetto a menzioni generiche come 'da definire'.\n3. Se la domanda richiede un valore specifico (codice, numero, nome), rispondi SOLO con quel valore, senza frasi introduttive. Esempio: se la domanda è 'Codice Bene?' e il codice è 'XYZ123', la risposta DEVE essere 'XYZ123'.\n4. Se l'informazione non è presente, rispondi ESATTAMENTE con la frase: 'Informazione non trovata nei documenti'. Non inventare risposte.\n5. Per elenchi, usa liste puntate (ogni punto inizia con '* ').",
+
+    "domande_estrazione": {
+        "nome_progetto": "Qual è il nome o l'oggetto specifico del progetto descritto nei documenti? Rispondi solo con il nome completo del progetto.",
+        "stazione_appaltante": "Qual è il nome della Stazione Appaltante o Ente committente? Rispondi SOLO con il nome dell'ente.",
+        "latitudine": "Estrai il valore esatto della Latitudine dell'origine del progetto. Rispondi SOLO con il valore (es. '40.12345' o '40°12\\'34.56\"N'). Se non definito, rispondi 'Non Trovato'.",
+        "longitudine": "Estrai il valore esatto della Longitudine dell'origine del progetto. Rispondi SOLO con il valore (es. '14.12345' o '14°12\\'34.56\"E'). Se non definito, rispondi 'Non Trovato'.",
+        "altitudine": "Estrai il valore esatto dell'Altitudine (quota Z) dell'origine del progetto, includendo l'unità di misura se specificata. Rispondi SOLO con il valore. Se non definito, rispondi 'Non Trovato'.",
+        "dec": "Chi è il DEC (Direttore dell'Esecuzione del Contratto)? Rispondi SOLO con Nome e Cognome, se presenti. Se non trovato, rispondi 'Non Trovato'.",
+        "rup": "Chi è il RUP (Responsabile Unico del Procedimento)? Rispondi SOLO con Nome e Cognome, se presenti. Se non trovato, rispondi 'Non Trovato'.",
+        "codice_bene": "Qual è il codice alfanumerico definito 'Codice Bene'? Rispondi SOLO con il codice. Se non trovato, rispondi 'Non Trovato'.",
+        "piattaforma_cde": "Qual è il nome della piattaforma CDE/ACDat da utilizzare? Rispondi SOLO con il nome. Se non trovato, rispondi 'Non Trovato'.",
+        "usi_bim_richiesti": "Elenca gli Usi del Modello BIM o gli Obiettivi Informativi richiesti. Fornisci la risposta come un elenco puntato (ogni punto inizia con '* ').",
+        "elenco_software_json": "Estrai tutti i software menzionati con nome, categoria (es. Authoring, Coordinamento, Analisi) e versione, se indicati. Fornisci la risposta come una lista di oggetti JSON. Ogni oggetto deve avere le chiavi 'categoria', 'nome', 'versione'. Esempio: [{\"categoria\": \"Authoring BIM\", \"nome\": \"Revit\", \"versione\": \"2024\"}, {\"categoria\": \"Coordinamento\", \"nome\": \"Navisworks Manage\", \"versione\": \"2024\"}]"
+    },
+
+    "domande_utente_aggiuntive": [
+        {"key": "bim_manager_nome", "label": "Nome e Cognome BIM Manager:", "type": "text", "default": ""},
+        {"key": "bim_manager_azienda", "label": "Azienda BIM Manager:", "type": "text", "default": ""},
+        {"key": "bim_manager_email", "label": "Email BIM Manager:", "type": "text", "default": "esempio@dominio.com"},
+        {"key": "bim_coord_nome", "label": "Nome e Cognome BIM Coordinator:", "type": "text", "default": ""},
+        {"key": "frequenza_coordinamento", "label": "Frequenza Riunioni Coordinamento:", "type": "selectbox", "options": ["Non specificata", "Settimanale", "Bisettimanale", "Mensile"], "default": "Settimanale"},
+        {"key": "software_authoring_scelto", "label": "Software Authoring Scelto:", "type": "text", "default": "Es. Revit 2024"},
+        {"key": "redatto_da", "label": "Redatto da (Iniziali):", "type": "text", "default": ""}
+    ],
+
+    "placeholder_mapping_config": {
+        "map_extracted_to_pgi": {
+            "[NomeProgettoPGI]": "nome_progetto",
+            "[StazioneAppaltantePGI]": "stazione_appaltante",
+            "[LatitudinePGI]": "latitudine",
+            "[LongitudinePGI]": "longitudine",
+            "[AltitudinePGI]": "altitudine",
+            "[DEC_PGI]": "dec",
+            "[RUP_PGI]": "rup",
+            "[CodiceBenePGI]": "codice_bene",
+            "[PiattaformaCDEPGI]": "piattaforma_cde",
+            "[ListaUsiBIMPGI]": "usi_bim_richiesti"
+        },
+        "map_user_to_pgi": {
+            "[NomeBimManager]": "bim_manager_nome",
+            "[AziendaBimManager]": "bim_manager_azienda",
+            "[EmailBimManager]": "bim_manager_email",
+            "[NomeBimCoord]": "bim_coord_nome",
+            "[FrequenzaCoordinamentoPGI]": "frequenza_coordinamento",
+            "[SoftwareAuthoringSceltoPGI]": "software_authoring_scelto",
+            "[REDATTO]": "redatto_da"
+        },
+        "manual_placeholders": {
+            "[PlaceholderDescrizioneProcessoQC]": "[INSERIRE: Descrizione dettagliata della procedura di Controllo Qualità Modelli...]",
+            "[PlaceholderStrategiaCollaborazione]": "[INSERIRE: Descrizione della strategia di collaborazione...]"
+        }
+    }
+}

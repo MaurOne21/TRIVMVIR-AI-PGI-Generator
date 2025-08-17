@@ -1,0 +1,7 @@
+{
+    "domande_estrazione": {
+        "nome_progetto": "Qual è il nome o l'oggetto specifico del progetto descritto nei documenti? Rispondi solo con il nome completo del progetto.",
+        "stazione_appaltante": "Qual è il nome della Stazione Appaltante o Ente committente? Rispondi SOLO con il nome dell'ente.",
+        "rup": "Chi è il RUP (Responsabile Unico del Procedimento)? Rispondi SOLO con Nome e Cognome, se presenti. Se non trovato, rispondi 'Non Trovato'."
+    }
+}

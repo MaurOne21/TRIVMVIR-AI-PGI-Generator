@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE / Editor specific files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+
+# Cache and log files
+gemini_cache.json
+*.log
+
+# Streamlit secrets file (se lo usi localmente)
+.streamlit/secrets.toml
+
+# File sensibili (best practice)
+.env
+.env

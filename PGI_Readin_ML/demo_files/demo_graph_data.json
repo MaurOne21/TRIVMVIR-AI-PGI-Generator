@@ -1,0 +1,79 @@
+{
+    "nodes": [
+        {
+            "id": "progetto", 
+            "label": "Progetto:\n'Riqualificazione Scuola'", 
+            "shape": "box", 
+            "color": "#007BFF",
+            "details": "Nome Progetto: Riqualificazione Scuola Media 'G. Leopardi'\nCodice Bene: KRX0006\nLocalità: Crotone (KR)\nDescrizione: Interventi di adeguamento antincendio e coordinamento della sicurezza."
+        },
+        {
+            "id": "committente", 
+            "label": "Committente:\nAgenzia del Demanio", 
+            "shape": "box", 
+            "color": "#007BFF",
+            "details": "Stazione Appaltante: Agenzia del Demanio\nStruttura di Riferimento: Struttura per la Progettazione POT Sud"
+        },
+        {
+            "id": "rup", 
+            "label": "RUP:\nIng. Rossi", 
+            "shape": "ellipse", 
+            "color": "#28A745",
+            "details": "Ruolo: Responsabile Unico del Procedimento (RUP)\nNome: Ing. Mario Rossi\nCompiti Principali: Validazione delle fasi progettuali, approvazione delle consegne."
+        },
+        {
+            "id": "bim_manager", 
+            "label": "BIM Manager:\nMauro Iacuaniello", 
+            "shape": "ellipse", 
+            "color": "#28A745",
+            "details": "Ruolo: BIM Manager (Progettazione)\nNome: Mauro Iacuaniello\nAzienda: SPERI S.p.A.\nCompiti Principali: Redazione del PGI, coordinamento del team, gestione ACDat."
+        },
+        {
+            "id": "mod_arch", 
+            "label": "Modello Architettonico", 
+            "shape": "database", 
+            "color": "#6F42C1",
+            "details": "Modello Disciplinare: Architettonico (ARC)\nSoftware Authoring: Autodesk Revit 2024\nFormato di Scambio: IFC4"
+        },
+        {
+            "id": "mod_str", 
+            "label": "Modello Strutturale", 
+            "shape": "database", 
+            "color": "#6F42C1",
+            "details": "Modello Disciplinare: Strutturale (STR)\nSoftware Authoring: Autodesk Revit 2024\nFormato di Scambio: IFC4"
+        },
+        {
+            "id": "lod_350", 
+            "label": "Requisito:\nLOD 350", 
+            "shape": "diamond", 
+            "color": "#FFC107",
+            "details": "Requisito: Livello di Fabbisogno Informativo (UNI 11337)\nValore: LOD 350 per elementi strutturali principali\nFonte: Capitolato Informativo, Allegato A\nImpatto: Alto dettaglio geometrico e informativo richiesto."
+        },
+        {
+            "id": "formato_ifc", 
+            "label": "Requisito:\nFormato IFC4", 
+            "shape": "diamond", 
+            "color": "#FFC107",
+            "details": "Requisito: Formato di Scambio\nValore: IFC4 (Industry Foundation Classes v4)\nFonte: Capitolato Informativo, Sez. 5.2\nImpatto: Cruciale per l'interoperabilità e la validazione automatica."
+        },
+        {
+            "id": "processo_validazione", 
+            "label": "Processo di Validazione", 
+            "shape": "star", 
+            "color": "#DC3545",
+            "details": "Processo: Coordinamento e Validazione Modelli\nStrumenti: Autodesk Navisworks (Clash Detection), Solibri (Code & Model Checking)\nInput: Modelli federati in formato IFC4\nOutput: Report di Validazione in formato BCF"
+        }
+    ],
+    "edges": [
+        {"source": "committente", "target": "progetto", "label": "commissiona"},
+        {"source": "rup", "target": "progetto", "label": "responsabile per"},
+        {"source": "bim_manager", "target": "progetto", "label": "gestisce per"},
+        {"source": "progetto", "target": "mod_arch", "label": "include"},
+        {"source": "progetto", "target": "mod_str", "label": "include"},
+        {"source": "lod_350", "target": "mod_str", "label": "si applica a"},
+        {"source": "formato_ifc", "target": "mod_arch", "label": "si applica a"},
+        {"source": "formato_ifc", "target": "mod_str", "label": "si applica a"},
+        {"source": "mod_str", "target": "processo_validazione", "label": "è validato da"},
+        {"source": "mod_arch", "target": "processo_validazione", "label": "è validato da"}
+    ]
+}
